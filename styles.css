@@ -347,6 +347,16 @@ button {
   gap: 12px;
 }
 
+.card-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(600px circle at 100% 0%, var(--accent-soft), transparent 55%),
+    radial-gradient(420px circle at 0% 100%, var(--whatsapp-soft), transparent 55%),
+    var(--surface);
+  border-color: color-mix(in srgb, var(--accent) 24%, var(--border));
+}
+
 .card-kicker {
   display: inline-flex;
   align-items: center;
@@ -357,10 +367,17 @@ button {
 
 .hero-headline {
   font-family: var(--font-display);
-  font-size: clamp(24px, 5vw, 34px);
-  line-height: 1.15;
-  letter-spacing: -0.035em;
+  font-size: clamp(25px, 5.2vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
   margin-bottom: 10px;
+}
+
+.hero-headline .muted {
+  background: linear-gradient(120deg, var(--accent), #0ea5e9, var(--whatsapp));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero-bio {
