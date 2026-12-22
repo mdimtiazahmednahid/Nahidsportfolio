@@ -348,13 +348,7 @@ button {
 }
 
 .card-hero {
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(600px circle at 100% 0%, var(--accent-soft), transparent 55%),
-    radial-gradient(420px circle at 0% 100%, var(--whatsapp-soft), transparent 55%),
-    var(--surface);
-  border-color: color-mix(in srgb, var(--accent) 24%, var(--border));
+  border-color: var(--border-strong);
 }
 
 .card-kicker {
@@ -367,17 +361,94 @@ button {
 
 .hero-headline {
   font-family: var(--font-display);
-  font-size: clamp(25px, 5.2vw, 36px);
-  line-height: 1.12;
-  letter-spacing: -0.04em;
-  margin-bottom: 10px;
+  font-size: clamp(23px, 4.8vw, 31px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  margin-bottom: 16px;
 }
 
-.hero-headline .muted {
-  background: linear-gradient(120deg, var(--accent), #0ea5e9, var(--whatsapp));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.cv-pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.pillar {
+  padding: 12px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.pillar-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.pillar-label {
+  display: inline-block;
+  color: var(--accent);
+}
+
+.mini-proj-icon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.mini-proj strong {
+  display: block;
+  font-size: 14.5px;
+  margin-bottom: 4px;
+}
+
+.pillar p {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.48;
+}
+
+.pillar strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+@media (min-width: 720px) {
+  .cv-pillars {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media print {
+  .mobile-bar,
+  .bottom-nav,
+  .sidebar-bottom,
+  .side-nav,
+  .hero-actions,
+  .theme-toggle,
+  .toast {
+    display: none !important;
+  }
+  .view {
+    display: block !important;
+    margin-bottom: 18px;
+  }
+  .app-shell {
+    display: block;
+    padding: 0;
+  }
+  .sidebar {
+    position: static;
+    height: auto;
+    border: none;
+    padding: 0 0 12px;
+  }
 }
 
 .hero-bio {
