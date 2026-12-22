@@ -58,6 +58,40 @@
     </div>
   </header>
 
+  <!-- Mobile Sticky Top Tab Bar (kept away from bottom-right Netlify badge) -->
+  <nav class="bottom-nav" role="tablist" aria-label="Mobile navigation">
+    <button type="button" class="bottom-nav-btn active" data-view="overview" role="tab" aria-selected="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="9" rx="2"></rect>
+        <rect x="14" y="3" width="7" height="5" rx="2"></rect>
+        <rect x="14" y="12" width="7" height="9" rx="2"></rect>
+        <rect x="3" y="16" width="7" height="5" rx="2"></rect>
+      </svg>
+      <span>Overview</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-view="work" role="tab" aria-selected="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2 2 7l10 5 10-5-10-5Z"></path>
+        <path d="m2 17 10 5 10-5"></path>
+        <path d="m2 12 10 5 10-5"></path>
+      </svg>
+      <span>Work</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-view="journey" role="tab" aria-selected="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="5"></circle>
+        <path d="M20 21a8 8 0 0 0-16 0"></path>
+      </svg>
+      <span>Journey</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-view="contact" role="tab" aria-selected="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span>Contact</span>
+    </button>
+  </nav>
+
   <div class="app-shell">
     <!-- Desktop Persistent Sidebar -->
     <aside class="sidebar" aria-label="Profile and navigation">
@@ -579,40 +613,6 @@
       </section>
     </main>
   </div>
-
-  <!-- Mobile Bottom App Tab Bar -->
-  <nav class="bottom-nav" role="tablist" aria-label="Mobile navigation">
-    <button type="button" class="bottom-nav-btn active" data-view="overview" role="tab" aria-selected="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="3" width="7" height="9" rx="2"></rect>
-        <rect x="14" y="3" width="7" height="5" rx="2"></rect>
-        <rect x="14" y="12" width="7" height="9" rx="2"></rect>
-        <rect x="3" y="16" width="7" height="5" rx="2"></rect>
-      </svg>
-      <span>Overview</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" data-view="work" role="tab" aria-selected="false">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 2 2 7l10 5 10-5-10-5Z"></path>
-        <path d="m2 17 10 5 10-5"></path>
-        <path d="m2 12 10 5 10-5"></path>
-      </svg>
-      <span>Work</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" data-view="journey" role="tab" aria-selected="false">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="8" r="5"></circle>
-        <path d="M20 21a8 8 0 0 0-16 0"></path>
-      </svg>
-      <span>Journey</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" data-view="contact" role="tab" aria-selected="false">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-      </svg>
-      <span>Contact</span>
-    </button>
-  </nav>
 
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>

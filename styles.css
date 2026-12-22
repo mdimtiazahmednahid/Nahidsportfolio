@@ -237,8 +237,8 @@ button {
 
 /* App Shell */
 .app-shell {
-  min-height: calc(100vh - 58px);
-  padding: 14px 14px calc(86px + env(safe-area-inset-bottom));
+  min-height: calc(100vh - 108px);
+  padding: 14px 14px 72px;
 }
 
 .sidebar {
@@ -668,7 +668,7 @@ button {
 
 .view-footer-link {
   margin-top: 14px;
-  text-align: right;
+  text-align: left;
 }
 
 /* Journey Grid */
@@ -828,20 +828,19 @@ button {
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-/* Mobile Bottom App Navigation */
+/* Mobile Sticky Top Tab Navigation (avoids bottom-right floating badges) */
 .bottom-nav {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 50;
+  position: sticky;
+  top: 58px;
+  z-index: 35;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
-  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  gap: 4px;
+  padding: 6px 10px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .bottom-nav-btn {
@@ -849,9 +848,9 @@ button {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  min-height: 48px;
-  border-radius: 12px;
+  gap: 2px;
+  min-height: 44px;
+  border-radius: 10px;
   font-size: 11px;
   font-weight: 600;
   color: var(--text-muted);
