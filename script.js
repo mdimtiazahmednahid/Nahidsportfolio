@@ -1,14 +1,92 @@
 (() => {
-  // 1. Dynamic Footer Year
-  const yearEl = document.getElementById('year');
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
+  'use strict';
+
+  const root = document.documentElement;
+  const VIEWS = ['overview', 'work', 'journey', 'contact'];
+
+  // 1. Toast Notification
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2400);
   }
 
-  // 2. Live Dhaka Local Time (Asia/Dhaka, GMT+6)
-  const timeEl = document.getElementById('dhakaTime');
-  const updateDhakaTime = () => {
-    if (!timeEl) return;
+  // 2. SPA View Router
+  const navButtons = document.querySelectorAll('[data-view]');
+  const viewPanels = document.querySelectorAll('.view');
+
+  function setView(viewName, updateHash = true) {
+    const target = VIEWS.includes(viewName) ? viewName : 'overview';
+
+    viewPanels.forEach((panel) => {
+      const isMatch = panel.id === `view-${target}`;
+      panel.classList.toggle('active', isMatch);
+      panel.hidden = !isMatch;
+    });
+
+    navButtons.forEach((btn) => {
+      const isMatch = btn.getAttribute('data-view') === target;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-selected', String(isMatch));
+    });
+
+    if (updateHash && window.location.hash !== `#${target}`) {
+      history.replaceState(null, '', `#${target}`);
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  navButtons.forEach((btn) => {
+    btn.addEventListener('click', () => setView(btn.getAttribute('data-view')));
+  });
+
+  document.querySelectorAll('[data-jump], [data-nav]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      const target = el.getAttribute('data-jump') || el.getAttribute('data-nav');
+      if (target) {
+        e.preventDefault();
+        setView(target);
+      }
+    });
+  });
+
+  // Keyboard shortcuts (1-4) when not typing in an input
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;
+    const idx = Number(e.key) - 1;
+    if (idx >= 0 && idx < VIEWS.length) {
+      setView(VIEWS[idx]);
+    }
+  });
+
+  // Initialize from hash
+  const initialHash = window.location.hash.replace('#', '');
+  setView(VIEWS.includes(initialHash) ? initialHash : 'overview', false);
+  window.addEventListener('hashchange', () => {
+    const hash = window.location.hash.replace('#', '');
+    if (VIEWS.includes(hash)) setView(hash, false);
+  });
+
+  // 3. Theme Toggle
+  document.querySelectorAll('.theme-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('nahid-theme', next);
+      showToast(next === 'dark' ? 'Dark mode' : 'Light mode');
+    });
+  });
+
+  // 4. Live Dhaka Clock (BST / UTC+6)
+  const clockEls = document.querySelectorAll('.dhaka-clock');
+  function updateClock() {
+    if (!clockEls.length) return;
     try {
       const formatted = new Intl.DateTimeFormat('en-US', {
         timeZone: 'Asia/Dhaka',
@@ -16,57 +94,40 @@
         minute: '2-digit',
         hour12: true,
       }).format(new Date());
-      timeEl.textContent = `BST ${formatted}`;
+      clockEls.forEach((el) => {
+        el.textContent = `${formatted} BST`;
+      });
     } catch {
-      timeEl.textContent = 'GMT+6';
+      clockEls.forEach((el) => {
+        el.textContent = 'GMT+6';
+      });
     }
-  };
-  updateDhakaTime();
-  setInterval(updateDhakaTime, 30000);
+  }
+  updateClock();
+  setInterval(updateClock, 30000);
 
-  // 3. Theme Toggle (Light / Dark)
-  const themeToggle = document.getElementById('themeToggle');
-  themeToggle?.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme') || 'light';
-    const next = current === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('nahid-theme', next);
+  // 5. Project Filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectCards = document.querySelectorAll('.project-card');
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-filter') || 'all';
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      projectCards.forEach((card) => {
+        const match = filter === 'all' || card.getAttribute('data-category') === filter;
+        card.classList.toggle('is-hidden', !match);
+      });
+    });
   });
 
-  // 4. Mobile Menu Drawer
-  const menuToggle = document.getElementById('menuToggle');
-  const mobileNav = document.getElementById('mobileNav');
-  const toggleMobileMenu = (forceClose = false) => {
-    if (!menuToggle || !mobileNav) return;
-    const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-    const shouldOpen = forceClose ? false : !isExpanded;
-    menuToggle.setAttribute('aria-expanded', String(shouldOpen));
-    mobileNav.hidden = !shouldOpen;
-  };
-
-  menuToggle?.addEventListener('click', () => toggleMobileMenu());
-  document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-    link.addEventListener('click', () => toggleMobileMenu(true));
-  });
-
-  // 5. Toast Helper
-  const toastEl = document.getElementById('toast');
-  let toastTimer = null;
-  const showToast = (message) => {
-    if (!toastEl) return;
-    toastEl.textContent = message;
-    toastEl.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastEl.hidden = true;
-    }, 2800);
-  };
-
-  // 6. One-Click Email Copy
-  document.querySelectorAll('[data-email]').forEach((btn) => {
+  // 6. Copy Email
+  document.querySelectorAll('.copy-email-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const email = btn.getAttribute('data-email');
-      if (!email) return;
+      const email = btn.getAttribute('data-email') || 'mdimtiazahmednahid@gmail.com';
       try {
         await navigator.clipboard.writeText(email);
         showToast('Email copied to clipboard');
@@ -76,86 +137,19 @@
     });
   });
 
-  // 7. Project Category Filter
-  const filterButtons = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.project-card');
-
-  filterButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const filter = btn.getAttribute('data-filter') || 'all';
-      filterButtons.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
-
-      projectCards.forEach((card) => {
-        const category = card.getAttribute('data-category');
-        const match = filter === 'all' || category === filter;
-        card.classList.toggle('is-hidden', !match);
-        if (match) {
-          card.classList.add('is-visible');
-        }
-      });
-    });
-  });
-
-  // 8. Scroll Reveal Observer
-  const revealItems = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
-    );
-    revealItems.forEach((el) => revealObserver.observe(el));
-  } else {
-    revealItems.forEach((el) => el.classList.add('is-visible'));
-  }
-
-  // 9. Active Navigation Link Highlight on Scroll
-  const sections = document.querySelectorAll('main section[id]');
-  const navLinks = document.querySelectorAll('.nav-link');
-  if ('IntersectionObserver' in window && sections.length && navLinks.length) {
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = entry.target.getAttribute('id');
-          navLinks.forEach((link) => {
-            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-          });
-        });
-      },
-      { rootMargin: '-40% 0px -50% 0px' }
-    );
-    sections.forEach((sec) => sectionObserver.observe(sec));
-  }
-
-  // 10. Contact Form Handler (works on static hosts like GitHub Pages & Netlify)
+  // 7. Contact Form (Netlify Forms native POST on Netlify, mailto fallback elsewhere)
   const contactForm = document.getElementById('contactForm');
-  contactForm?.addEventListener('submit', (event) => {
-    const isNetlify = window.location.hostname.includes('netlify');
-    if (isNetlify) return; // Let Netlify Forms handle native POST
-
-    event.preventDefault();
-    const formData = new FormData(contactForm);
-    const name = String(formData.get('name') || '').trim();
-    const email = String(formData.get('email') || '').trim();
-    const subject = String(formData.get('subject') || 'Portfolio Inquiry').trim();
-    const message = String(formData.get('message') || '').trim();
-
+  contactForm?.addEventListener('submit', (e) => {
+    if (window.location.hostname.includes('netlify')) return;
+    e.preventDefault();
+    const data = new FormData(contactForm);
+    const name = String(data.get('name') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const subject = String(data.get('subject') || 'Portfolio Inquiry').trim();
+    const message = String(data.get('message') || '').trim();
     const body = `Hi Nahid,\n\n${message}\n\n— ${name} (${email})`;
-    const mailtoUrl = `mailto:mdimtiazahmednahid@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
     showToast('Opening your email client...');
-    window.location.href = mailtoUrl;
+    window.location.href = `mailto:mdimtiazahmednahid@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     contactForm.reset();
   });
 })();
