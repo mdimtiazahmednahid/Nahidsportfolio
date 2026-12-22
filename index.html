@@ -2,28 +2,21 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Md. Imtiaz Ahmed Nahid — AIoT Engineer</title>
-  <meta name="description" content="Personal portfolio of Md. Imtiaz Ahmed Nahid — AIoT Engineer at Shunno International Limited and Founder of HexagonLab." />
-  <meta name="author" content="Md. Imtiaz Ahmed Nahid" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Md. Imtiaz Ahmed Nahid — AIoT &amp; Systems Developer" />
-  <meta property="og:description" content="AIoT (Artificial Intelligence of Things) at Shunno International Limited · Founder of HexagonLab · BSc in Data Science @ AIUB." />
+  <meta name="description" content="Md. Imtiaz Ahmed Nahid — AIoT Engineer at Shunno International Limited, Founder of HexagonLab." />
+  <meta property="og:title" content="Md. Imtiaz Ahmed Nahid" />
+  <meta property="og:description" content="AIoT Engineer at Shunno International Limited · Founder, HexagonLab." />
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/196740629?v=4" />
 
-  <!-- Minimal Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230b0c0e'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%232563eb'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23111111'/%3E%3C/svg%3E" />
 
-  <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 
-  <!-- Prevent theme flash -->
   <script>
     (function () {
       const saved = localStorage.getItem('nahid-theme');
@@ -33,589 +26,184 @@
   </script>
 </head>
 <body>
-  <!-- Mobile Top Bar -->
-  <header class="mobile-bar" aria-label="Top navigation">
-    <a href="#overview" class="wordmark" data-nav="overview">Nahid<span class="accent">.</span></a>
-    <div class="mobile-bar-actions">
-      <a href="https://wa.me/a2ein" target="_blank" rel="noopener noreferrer" class="pill-btn pill-whatsapp" aria-label="Chat on WhatsApp">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-        </svg>
-        <span>WhatsApp</span>
-      </a>
-      <button type="button" class="icon-btn theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark mode">
-        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <main class="page">
+    <!-- Top Header -->
+    <header class="top">
+      <div class="identity">
+        <img
+          src="https://avatars.githubusercontent.com/u/196740629?v=4"
+          alt="Md. Imtiaz Ahmed Nahid"
+          class="avatar"
+          width="48"
+          height="48"
+        />
+        <div>
+          <h1 class="name">Md. Imtiaz Ahmed Nahid</h1>
+          <p class="subtitle">AIoT Engineer at Shunno International · Dhaka</p>
+        </div>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2"></path><path d="M12 20v2"></path>
-          <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
-          <path d="M2 12h2"></path><path d="M20 12h2"></path>
-          <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
         </svg>
-        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
         </svg>
       </button>
-    </div>
-  </header>
+    </header>
 
-  <!-- Mobile Sticky Top Tab Bar (kept away from bottom-right Netlify badge) -->
-  <nav class="bottom-nav" role="tablist" aria-label="Mobile navigation">
-    <button type="button" class="bottom-nav-btn active" data-view="overview" role="tab" aria-selected="true">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="3" width="7" height="9" rx="2"></rect>
-        <rect x="14" y="3" width="7" height="5" rx="2"></rect>
-        <rect x="14" y="12" width="7" height="9" rx="2"></rect>
-        <rect x="3" y="16" width="7" height="5" rx="2"></rect>
-      </svg>
-      <span>Overview</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" data-view="work" role="tab" aria-selected="false">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 2 2 7l10 5 10-5-10-5Z"></path>
-        <path d="m2 17 10 5 10-5"></path>
-        <path d="m2 12 10 5 10-5"></path>
-      </svg>
-      <span>Work</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" data-view="journey" role="tab" aria-selected="false">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="8" r="5"></circle>
-        <path d="M20 21a8 8 0 0 0-16 0"></path>
-      </svg>
-      <span>Journey</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" data-view="contact" role="tab" aria-selected="false">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-      </svg>
-      <span>Contact</span>
-    </button>
-  </nav>
+    <!-- Intro (Who / What / How in 2 short lines) -->
+    <section class="intro">
+      <p class="lead">
+        I build connected <em>AIoT hardware</em>, full-stack software, and practical AI workflows.
+      </p>
+      <p class="sublead">
+        Founder of HexagonLab, former COO at Winky Tech, and 2× National Young Innovator. Open to B2B contracts, MVP partnerships, and technical roles.
+      </p>
+      <div class="links">
+        <a href="https://wa.me/a2ein" target="_blank" rel="noopener noreferrer" class="link-primary">WhatsApp @a2ein ↗</a>
+        <a href="#contact" class="link-plain">Message</a>
+        <button type="button" class="link-plain" id="copyEmail" data-email="mdimtiazahmednahid@gmail.com">Email</button>
+        <a href="https://github.com/mdimtiazahmednahid" target="_blank" rel="noopener noreferrer" class="link-plain">GitHub ↗</a>
+        <button type="button" class="link-plain" onclick="window.print()">CV</button>
+      </div>
+    </section>
 
-  <div class="app-shell">
-    <!-- Desktop Persistent Sidebar -->
-    <aside class="sidebar" aria-label="Profile and navigation">
-      <div class="sidebar-top">
-        <div class="sidebar-header">
-          <a href="#overview" class="wordmark" data-nav="overview">Nahid<span class="accent">.</span></a>
-          <button type="button" class="icon-btn theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark mode">
-            <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2"></path><path d="M12 20v2"></path>
-              <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
-              <path d="M2 12h2"></path><path d="M20 12h2"></path>
-              <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
-            </svg>
-            <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-            </svg>
-          </button>
-        </div>
-
-        <div class="identity-card">
-          <img
-            src="https://avatars.githubusercontent.com/u/196740629?v=4"
-            alt="Md. Imtiaz Ahmed Nahid"
-            class="avatar"
-            width="56"
-            height="56"
-          />
-          <div class="identity-info">
-            <h1 class="identity-name">Md. Imtiaz Ahmed Nahid</h1>
-            <p class="identity-role">AIoT Engineer</p>
-            <p class="identity-org">Shunno International Ltd.</p>
-          </div>
-        </div>
-
-        <div class="status-strip mono">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>Dhaka, BD</span>
-          <span class="sep">·</span>
-          <span class="dhaka-clock">--:-- BST</span>
-        </div>
-
-        <nav class="side-nav" role="tablist" aria-label="Portfolio sections">
-          <button type="button" class="side-nav-btn active" data-view="overview" role="tab" aria-selected="true" aria-controls="view-overview">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="9" rx="2"></rect>
-              <rect x="14" y="3" width="7" height="5" rx="2"></rect>
-              <rect x="14" y="12" width="7" height="9" rx="2"></rect>
-              <rect x="3" y="16" width="7" height="5" rx="2"></rect>
-            </svg>
-            <span>Overview</span>
-            <kbd class="mono">1</kbd>
-          </button>
-
-          <button type="button" class="side-nav-btn" data-view="work" role="tab" aria-selected="false" aria-controls="view-work">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2 2 7l10 5 10-5-10-5Z"></path>
-              <path d="m2 17 10 5 10-5"></path>
-              <path d="m2 12 10 5 10-5"></path>
-            </svg>
-            <span>Proof of Work</span>
-            <kbd class="mono">2</kbd>
-          </button>
-
-          <button type="button" class="side-nav-btn" data-view="journey" role="tab" aria-selected="false" aria-controls="view-journey">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="8" r="5"></circle>
-              <path d="M20 21a8 8 0 0 0-16 0"></path>
-            </svg>
-            <span>Experience &amp; Stack</span>
-            <kbd class="mono">3</kbd>
-          </button>
-
-          <button type="button" class="side-nav-btn" data-view="contact" role="tab" aria-selected="false" aria-controls="view-contact">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            </svg>
-            <span>Contact</span>
-            <kbd class="mono">4</kbd>
-          </button>
-        </nav>
+    <!-- Selected Work (3 featured + optional expand) -->
+    <section class="block" id="work">
+      <div class="block-head">
+        <h2>Selected Work</h2>
+        <button type="button" class="more-btn" id="toggleProjects" aria-expanded="false">Show all 8</button>
       </div>
 
-      <div class="sidebar-bottom">
-        <a href="https://wa.me/a2ein" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-          </svg>
-          <span>WhatsApp · @a2ein</span>
-        </a>
-        <div class="sidebar-links">
-          <a href="https://github.com/mdimtiazahmednahid" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <span>·</span>
-          <button type="button" class="inline-copy copy-email-btn" data-email="mdimtiazahmednahid@gmail.com">Copy Email</button>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Main SPA Stage -->
-    <main class="stage" id="main">
-      <!-- VIEW 1: OVERVIEW (AT A GLANCE) -->
-      <section class="view active" id="view-overview" role="tabpanel" aria-labelledby="Overview">
-        <!-- Mobile Identity Banner (hidden on desktop where sidebar shows it) -->
-        <div class="mobile-hero-card">
-          <div class="mobile-hero-top">
-            <img
-              src="https://avatars.githubusercontent.com/u/196740629?v=4"
-              alt="Md. Imtiaz Ahmed Nahid"
-              class="avatar"
-              width="56"
-              height="56"
-            />
-            <div>
-              <h1 class="mobile-name">Md. Imtiaz Ahmed Nahid</h1>
-              <p class="mobile-role">AIoT Engineer · Shunno International</p>
-              <p class="mobile-meta mono">BSc in Data Science @ AIUB · <span class="dhaka-clock">--:-- BST</span></p>
-            </div>
+      <ul class="list">
+        <li class="row">
+          <div class="row-main">
+            <strong>Neuragent &amp; OmniAgent</strong>
+            <span>AI workforce &amp; KPI automation platform</span>
           </div>
-        </div>
-
-        <div class="bento-dashboard">
-          <!-- Hero Statement Card: Answers Who / What / How -->
-          <article class="card card-hero span-8">
-            <div class="card-kicker mono">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>OPEN TO CONTRACTS, B2B PARTNERSHIPS &amp; TECHNICAL ROLES</span>
-            </div>
-            <h2 class="hero-headline">
-              Connected hardware &amp; software, built to deliver business results.
-            </h2>
-
-            <div class="cv-pillars">
-              <div class="pillar">
-                <div class="pillar-head">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
-                  <span class="pillar-label mono">WHO I AM</span>
-                </div>
-                <p>AIoT Engineer at <strong>Shunno International</strong>, Founder of <strong>HexagonLab</strong>, former COO (Winky Tech), 2× National Awardee.</p>
-              </div>
-              <div class="pillar">
-                <div class="pillar-head">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg>
-                  <span class="pillar-label mono">WHAT I BUILD</span>
-                </div>
-                <p>ESP32 &amp; AIoT hardware-to-cloud systems, full-stack web products, and practical AI workflow automation.</p>
-              </div>
-              <div class="pillar">
-                <div class="pillar-head">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
-                  <span class="pillar-label mono">HOW WE WORK</span>
-                </div>
-                <p><strong>Founders:</strong> Prototype-to-production contracts &amp; MVPs. <strong>Teams:</strong> Technical leadership &amp; AIoT execution.</p>
-              </div>
-            </div>
-
-            <div class="hero-actions">
-              <a href="https://wa.me/a2ein" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                </svg>
-                <span>WhatsApp @a2ein</span>
-              </a>
-              <button type="button" class="btn btn-primary" data-jump="contact">Send a Message</button>
-              <button type="button" class="btn btn-ghost" onclick="window.print()">Save CV</button>
-            </div>
-          </article>
-
-          <!-- Key Metrics & Current Snapshot -->
-          <article class="card card-metrics span-4">
-            <span class="card-label mono">AT A GLANCE</span>
-            <div class="metrics-grid">
-              <div class="metric">
-                <span class="metric-val">2×</span>
-                <span class="metric-lbl">National Young Innovator</span>
-              </div>
-              <div class="metric">
-                <span class="metric-val">39+</span>
-                <span class="metric-lbl">GitHub Repos</span>
-              </div>
-              <div class="metric">
-                <span class="metric-val">COO</span>
-                <span class="metric-lbl">Ex · Winky Tech</span>
-              </div>
-              <div class="metric">
-                <span class="metric-val">NMST</span>
-                <span class="metric-lbl">Published</span>
-              </div>
-            </div>
-            <div class="current-pill">
-              <span class="mono">CURRENTLY</span>
-              <strong>BSc in Data Science @ AIUB</strong>
-            </div>
-          </article>
-
-          <!-- Featured 3 Projects (Decision-Maker Strip) -->
-          <article class="card span-8">
-            <div class="card-head-row">
-              <div>
-                <span class="card-label mono">FEATURED PROOF OF WORK</span>
-                <h3 class="card-title">Top 3 Systems</h3>
-              </div>
-              <button type="button" class="link-btn" data-jump="work">All 8 projects →</button>
-            </div>
-            <div class="mini-projects">
-              <div class="mini-proj">
-                <div class="mini-proj-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"></path></svg>
-                  <span class="mono">B2B AUTOMATION</span>
-                </div>
-                <strong>Neuragent &amp; OmniAgent</strong>
-                <p>Unifies team tasks, KPIs &amp; AI agents into one operational dashboard.</p>
-              </div>
-              <div class="mini-proj">
-                <div class="mini-proj-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><circle cx="12" cy="20" r="1"></circle></svg>
-                  <span class="mono">ESP32 · AIoT</span>
-                </div>
-                <strong>Shadow AI</strong>
-                <p>End-to-end sensor hardware &amp; automated real-time safety alerts.</p>
-              </div>
-              <a href="https://github.com/mdimtiazahmednahid/Madhyom-Unidia-" target="_blank" rel="noopener noreferrer" class="mini-proj">
-                <div class="mini-proj-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m8 12 2.5 2.5L16 9"></path></svg>
-                  <span class="mono">AWARDED R&amp;D ↗</span>
-                </div>
-                <strong>Madhyom</strong>
-                <p>Converts natural language into tactile Braille for accessible learning.</p>
-              </a>
-            </div>
-          </article>
-
-          <!-- Direct Contact Quick Card -->
-          <article class="card card-accent span-4">
-            <span class="card-label mono">ENGAGE OR HIRE</span>
-            <h3 class="card-title">Partners &amp; Recruiters</h3>
-            <p class="card-text">Available for B2B contracts, MVP builds, and technical roles. Fastest reply on WhatsApp.</p>
-            <div class="quick-stack">
-              <a href="https://wa.me/a2ein" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full">WhatsApp @a2ein</a>
-              <button type="button" class="btn btn-secondary btn-full" data-jump="contact">Project / Hiring Form</button>
-              <button type="button" class="btn btn-ghost btn-full copy-email-btn" data-email="mdimtiazahmednahid@gmail.com">Copy Email</button>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- VIEW 2: PROOF OF WORK -->
-      <section class="view" id="view-work" role="tabpanel" aria-labelledby="Proof of Work" hidden>
-        <div class="view-header">
-          <div>
-            <span class="card-label mono">02 / SELECTED WORK</span>
-            <h2 class="view-title">Proof of work</h2>
+          <span class="meta">Private</span>
+        </li>
+        <li class="row">
+          <div class="row-main">
+            <strong>Shadow AI</strong>
+            <span>ESP32 safety &amp; real-time sensor alert hardware</span>
           </div>
-          <div class="filter-bar" role="tablist" aria-label="Filter projects">
-            <button type="button" class="filter-btn active" data-filter="all" aria-selected="true">All</button>
-            <button type="button" class="filter-btn" data-filter="ai" aria-selected="false">AI &amp; Agents</button>
-            <button type="button" class="filter-btn" data-filter="aiot" aria-selected="false">AIoT &amp; Impact</button>
-            <button type="button" class="filter-btn" data-filter="platform" aria-selected="false">Platforms</button>
-          </div>
-        </div>
-
-        <div class="project-grid" id="projectGrid">
-          <article class="card project-card" data-category="ai">
-            <div class="project-top">
-              <span class="mono muted">01</span>
-              <span class="badge mono">Private System</span>
+          <span class="meta">AIoT</span>
+        </li>
+        <li class="row">
+          <a href="https://github.com/mdimtiazahmednahid/Madhyom-Unidia-" target="_blank" rel="noopener noreferrer" class="row-link">
+            <div class="row-main">
+              <strong>Madhyom</strong>
+              <span>Natural language to tactile Braille device</span>
             </div>
-            <h3 class="card-title">Neuragent &amp; OmniAgent</h3>
-            <p class="card-text">AI-driven workforce and operational intelligence platform unifying task automation, KPI tracking, strategic planning, and real-time execution visibility.</p>
-            <div class="tag-list">
-              <span class="tag">AI Agents</span><span class="tag">Workflow OS</span><span class="tag">KPI Analytics</span>
-            </div>
-          </article>
-
-          <article class="card project-card" data-category="aiot">
-            <div class="project-top">
-              <span class="mono muted">02</span>
-              <span class="badge mono">AIoT System</span>
-            </div>
-            <h3 class="card-title">Shadow AI</h3>
-            <p class="card-text">Connected safety and environmental monitoring platform integrating embedded sensors, edge automation, and intelligent real-time alert workflows.</p>
-            <div class="tag-list">
-              <span class="tag">ESP32</span><span class="tag">AIoT</span><span class="tag">Safety Automation</span>
-            </div>
-          </article>
-
-          <article class="card project-card" data-category="aiot">
-            <div class="project-top">
-              <span class="mono muted">03</span>
-              <a href="https://github.com/mdimtiazahmednahid/Madhyom-Unidia-" target="_blank" rel="noopener noreferrer" class="project-link">GitHub ↗</a>
-            </div>
-            <h3 class="card-title">Madhyom</h3>
-            <p class="card-text">Accessibility-focused innovation translating natural language into tactile and Braille outputs to empower inclusive communication and learning.</p>
-            <div class="tag-list">
-              <span class="tag">Accessibility</span><span class="tag">NLP</span><span class="tag">Assistive Tech</span>
-            </div>
-          </article>
-
-          <article class="card project-card" data-category="platform">
-            <div class="project-top">
-              <span class="mono muted">04</span>
-              <a href="https://github.com/mdimtiazahmednahid/HexagonLab" target="_blank" rel="noopener noreferrer" class="project-link">GitHub ↗</a>
-            </div>
-            <h3 class="card-title">HexagonLab</h3>
-            <p class="card-text">Independent research and innovation initiative building digital infrastructure, experimental AI prototypes, and scalable software tooling.</p>
-            <div class="tag-list">
-              <span class="tag">R&amp;D</span><span class="tag">Full-Stack</span><span class="tag">Infrastructure</span>
-            </div>
-          </article>
-
-          <article class="card project-card" data-category="platform">
-            <div class="project-top">
-              <span class="mono muted">05</span>
-              <span class="badge mono">Private Platform</span>
-            </div>
-            <h3 class="card-title">CampusMart BD</h3>
-            <p class="card-text">Campus-centric commerce and exchange web application designed to streamline student marketplace discovery and peer-to-peer transactions.</p>
-            <div class="tag-list">
-              <span class="tag">Web Platform</span><span class="tag">E-Commerce</span><span class="tag">REST API</span>
-            </div>
-          </article>
-
-          <article class="card project-card" data-category="ai">
-            <div class="project-top">
-              <span class="mono muted">06</span>
-              <a href="https://github.com/mdimtiazahmednahid/NodeLab" target="_blank" rel="noopener noreferrer" class="project-link">GitHub ↗</a>
-            </div>
-            <h3 class="card-title">NodeLab</h3>
-            <p class="card-text">Modular systems workbench for prototyping node-based workflows, data pipelines, and rapid backend experimentation.</p>
-            <div class="tag-list">
-              <span class="tag">Systems</span><span class="tag">Workflow Engine</span><span class="tag">Tooling</span>
-            </div>
-          </article>
-
-          <article class="card project-card" data-category="platform">
-            <div class="project-top">
-              <span class="mono muted">07</span>
-              <span class="badge mono">Private Architecture</span>
-            </div>
-            <h3 class="card-title">OmniSignature</h3>
-            <p class="card-text">Digital signature and document verification platform architecture designed around secure workflows, auditability, and modular backend services.</p>
-            <div class="tag-list">
-              <span class="tag">System Design</span><span class="tag">Security</span><span class="tag">Architecture</span>
-            </div>
-          </article>
-
-          <article class="card project-card" data-category="ai">
-            <div class="project-top">
-              <span class="mono muted">08</span>
-              <span class="badge mono">Private Tool</span>
-            </div>
-            <h3 class="card-title">QR Redirect &amp; Posture Analyzer</h3>
-            <p class="card-text">Automated Python inspection tooling for decoding QR payloads, tracing redirect chains, and auditing web endpoint security posture.</p>
-            <div class="tag-list">
-              <span class="tag">Python</span><span class="tag">URL Analysis</span><span class="tag">Automation</span>
-            </div>
-          </article>
-        </div>
-
-        <div class="view-footer-link">
-          <a href="https://github.com/mdimtiazahmednahid?tab=repositories" target="_blank" rel="noopener noreferrer" class="link-btn">
-            View all 39+ repositories on GitHub ↗
+            <span class="meta">GitHub ↗</span>
           </a>
-        </div>
-      </section>
+        </li>
 
-      <!-- VIEW 3: EXPERIENCE, HONORS & STACK -->
-      <section class="view" id="view-journey" role="tabpanel" aria-labelledby="Experience and Stack" hidden>
-        <div class="view-header">
-          <div>
-            <span class="card-label mono">03 / EXPERIENCE &amp; TOOLKIT</span>
-            <h2 class="view-title">Leadership, honors &amp; stack</h2>
+        <!-- Extra projects (hidden until toggled) -->
+        <li class="row extra" hidden>
+          <a href="https://github.com/mdimtiazahmednahid/HexagonLab" target="_blank" rel="noopener noreferrer" class="row-link">
+            <div class="row-main">
+              <strong>HexagonLab</strong>
+              <span>Independent R&amp;D lab for AI &amp; hardware</span>
+            </div>
+            <span class="meta">GitHub ↗</span>
+          </a>
+        </li>
+        <li class="row extra" hidden>
+          <div class="row-main">
+            <strong>CampusMart BD</strong>
+            <span>Student commerce &amp; exchange web platform</span>
           </div>
-        </div>
-
-        <div class="journey-grid">
-          <div class="card">
-            <span class="card-label mono">TIMELINE</span>
-            <div class="timeline-list">
-              <div class="tl-item">
-                <span class="tl-date mono">Present</span>
-                <div>
-                  <strong>AIoT (Artificial Intelligence of Things)</strong>
-                  <p class="tl-org">Shunno International Limited</p>
-                  <p class="card-text">Building intelligent connected systems combining artificial intelligence, edge devices, and production software.</p>
-                </div>
-              </div>
-              <div class="tl-item">
-                <span class="tl-date mono">2024 — Now</span>
-                <div>
-                  <strong>Founder &amp; Research Lead</strong>
-                  <p class="tl-org">HexagonLab Research &amp; Innovation</p>
-                  <p class="card-text">Leading R&amp;D across autonomous AI systems, AIoT hardware prototypes, and digital platforms.</p>
-                </div>
-              </div>
-              <div class="tl-item">
-                <span class="tl-date mono">2025 — 2026</span>
-                <div>
-                  <strong>Chief Operating Officer (COO)</strong>
-                  <p class="tl-org">Winky Tech Limited</p>
-                  <p class="card-text">Directed technical operations, workflow coordination, and agile product delivery.</p>
-                </div>
-              </div>
-              <div class="tl-item">
-                <span class="tl-date mono">Education</span>
-                <div>
-                  <strong>BSc in Data Science</strong>
-                  <p class="tl-org">American International University-Bangladesh (AIUB)</p>
-                  <p class="card-text">Advisor &amp; Founding Vice President of GPCPSC Science Club.</p>
-                </div>
-              </div>
-            </div>
+          <span class="meta">Private</span>
+        </li>
+        <li class="row extra" hidden>
+          <div class="row-main">
+            <strong>NodeLab</strong>
+            <span>Node-based workflow &amp; data pipeline workbench</span>
           </div>
-
-          <div class="stack-col">
-            <div class="card">
-              <span class="card-label mono">HONORS &amp; PUBLICATIONS</span>
-              <div class="honors-list">
-                <div class="honor-row">
-                  <span class="mono accent-text">2024 &amp; 2025</span>
-                  <strong>2× National Young Innovator Award</strong>
-                  <p class="card-text">Recognized nationally in consecutive years for applied technology and engineering innovation.</p>
-                </div>
-                <div class="honor-row">
-                  <span class="mono accent-text">NMST</span>
-                  <strong>National Museum of Science &amp; Technology</strong>
-                  <p class="card-text">Featured in NMST Annual Innovation Publications.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="card">
-              <span class="card-label mono">TECHNICAL TOOLKIT</span>
-              <div class="toolkit-groups">
-                <div>
-                  <span class="tk-title">Software &amp; AI</span>
-                  <div class="tag-list">
-                    <span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">SQL</span><span class="tag">REST APIs</span><span class="tag">AI Agents</span><span class="tag">Data Science</span>
-                  </div>
-                </div>
-                <div>
-                  <span class="tk-title">Embedded &amp; AIoT</span>
-                  <div class="tag-list">
-                    <span class="tag">ESP32</span><span class="tag">ESP8266</span><span class="tag">Arduino</span><span class="tag">Embedded C</span><span class="tag">IoT Sensors</span><span class="tag">Automation</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <span class="meta">Private</span>
+        </li>
+        <li class="row extra" hidden>
+          <div class="row-main">
+            <strong>OmniSignature</strong>
+            <span>Digital signature &amp; verification architecture</span>
           </div>
-        </div>
-      </section>
-
-      <!-- VIEW 4: CONTACT -->
-      <section class="view" id="view-contact" role="tabpanel" aria-labelledby="Contact" hidden>
-        <div class="view-header">
-          <div>
-            <span class="card-label mono">04 / CONTACT</span>
-            <h2 class="view-title">Let's build something meaningful</h2>
+          <span class="meta">Private</span>
+        </li>
+        <li class="row extra" hidden>
+          <div class="row-main">
+            <strong>QR Redirect Analyzer</strong>
+            <span>Python QR decoding &amp; URL posture tool</span>
           </div>
-        </div>
+          <span class="meta">Private</span>
+        </li>
+      </ul>
+    </section>
 
-        <div class="contact-grid">
-          <div class="card contact-info-card">
-            <span class="card-label mono">DIRECT CHANNELS</span>
-            <p class="card-text">Prefer a fast reply? Message me directly on WhatsApp or drop a note using the form.</p>
-
-            <a href="https://wa.me/a2ein" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-              </svg>
-              <span>Chat on WhatsApp (@a2ein)</span>
-            </a>
-
-            <div class="channel-list">
-              <div class="channel-item">
-                <span class="mono muted">EMAIL</span>
-                <div class="channel-row">
-                  <a href="mailto:mdimtiazahmednahid@gmail.com">mdimtiazahmednahid@gmail.com</a>
-                  <button type="button" class="copy-mini copy-email-btn" data-email="mdimtiazahmednahid@gmail.com">Copy</button>
-                </div>
-              </div>
-              <div class="channel-item">
-                <span class="mono muted">GITHUB</span>
-                <a href="https://github.com/mdimtiazahmednahid" target="_blank" rel="noopener noreferrer">github.com/mdimtiazahmednahid ↗</a>
-              </div>
-              <div class="channel-item">
-                <span class="mono muted">LOCATION</span>
-                <span>Dhaka, Bangladesh (GMT+6)</span>
-              </div>
-            </div>
+    <!-- Experience & Education (CV format) -->
+    <section class="block" id="experience">
+      <div class="block-head">
+        <h2>Experience</h2>
+      </div>
+      <ul class="list">
+        <li class="row">
+          <div class="row-main">
+            <strong>AIoT (Artificial Intelligence of Things)</strong>
+            <span>Shunno International Limited</span>
           </div>
+          <span class="meta">Present</span>
+        </li>
+        <li class="row">
+          <div class="row-main">
+            <strong>Founder &amp; Research Lead</strong>
+            <span>HexagonLab</span>
+          </div>
+          <span class="meta">2024 — Now</span>
+        </li>
+        <li class="row">
+          <div class="row-main">
+            <strong>Chief Operating Officer</strong>
+            <span>Winky Tech Limited</span>
+          </div>
+          <span class="meta">2025 — 2026</span>
+        </li>
+        <li class="row">
+          <div class="row-main">
+            <strong>BSc in Data Science</strong>
+            <span>AIUB · 2× National Young Innovator · NMST Published</span>
+          </div>
+          <span class="meta">Education</span>
+        </li>
+      </ul>
+    </section>
 
-          <form class="card contact-form" id="contactForm" name="contact" method="POST" data-netlify="true">
-            <input type="hidden" name="form-name" value="contact" />
+    <!-- Contact -->
+    <section class="block" id="contact">
+      <div class="block-head">
+        <h2>Contact</h2>
+        <a href="https://wa.me/a2ein" target="_blank" rel="noopener noreferrer" class="more-btn">WhatsApp @a2ein ↗</a>
+      </div>
 
-            <div class="form-row">
-              <div class="field">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name" />
-              </div>
-              <div class="field">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" />
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="subject">Inquiry Type / Subject</label>
-              <input type="text" id="subject" name="subject" placeholder="Contract / Partnership, Hiring, or AIoT Project" />
-            </div>
-
-            <div class="field">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" rows="4" placeholder="Tell me what you're working on..." required></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
-          </form>
+      <form class="form" id="contactForm" name="contact" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="contact" />
+        <div class="form-grid">
+          <input type="text" name="name" placeholder="Name" required autocomplete="name" aria-label="Name" />
+          <input type="email" name="email" placeholder="Email" required autocomplete="email" aria-label="Email" />
         </div>
-      </section>
-    </main>
-  </div>
+        <input type="text" name="subject" placeholder="Contract, hiring, or project idea" aria-label="Subject" />
+        <textarea name="message" rows="3" placeholder="Short message..." required aria-label="Message"></textarea>
+        <div class="form-foot">
+          <button type="submit" class="submit-btn">Send Message</button>
+          <span class="clock" id="dhakaClock">Dhaka, BD</span>
+        </div>
+      </form>
+    </section>
+  </main>
 
-  <!-- Toast -->
-  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js" defer></script>
 </body>
